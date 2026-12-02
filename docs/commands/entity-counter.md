@@ -6,7 +6,7 @@ tags:
 mentions:
     - BedrockCommands
     - zheaEvyline
-nav_order: 3
+nav_order: 1
 description: This system allows you to track the total number of players/entities on your world and subsequently execute your desired commands based on the values obtained.
 ---
 
