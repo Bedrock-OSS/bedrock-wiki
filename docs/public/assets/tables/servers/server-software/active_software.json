@@ -44,8 +44,8 @@
     },
     {
       "name": "[BasaltBE](https://github.com/BasaltBE/Basalt)",
-      "description": "Bedrock Server Software fully in C#",
-      "languages": "C#",
+      "description": "Bedrock Server Software written in C# and Zig (networking)",
+      "languages": "C#, Zig",
       "type": "Custom",
       "community": "[Discord](https://discord.gg/q6GtKqwUM4)"
     },
