@@ -16,6 +16,17 @@ The file's `format_version` field must be updated for versioned changes to take 
 An experiment must be enabled in your world for experimental changes to take effect.
 :::
 
+## 1.26.70
+
+### Components
+
+<Label color="green">Versioned</Label>
+
+-   Updated `minecraft:projectile`
+    -   Updated `minimum_critical_power` parameter
+        -   Default value changed from `0`{lang=json} to `-1`{lang=json}
+        -   This means that critical hits are now completely disabled by default
+
 ## 1.26.60
 
 ### Components
