@@ -90,7 +90,7 @@ _Note that the block description does not have the `menu_category` parameter as 
                 "explosion_resistance": 5
             },
             "minecraft:destructible_by_mining": {
-                "seconds_to_destroy": 1
+                "base_time_to_destroy": 1
             },
             "minecraft:destruction_particles": {
                 "particle_count": 48,

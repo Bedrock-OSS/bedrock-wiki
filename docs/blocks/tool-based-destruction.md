@@ -16,36 +16,22 @@ Check out the [blocks guide](/blocks/blocks-intro) before starting.
 
 On this page you will learn how to specify which types of tool should be used to mine your block faster, as well as how to prevent drops when the wrong tool is used.
 
-## Before You Start
-
-Unfortunately, the [destructible by mining](/blocks/block-components#destructible-by-mining) component has extremely inaccurate parameter names which makes tool-based destruction (and block destruction overall) especially confusing.
-
-For you to follow this tutorial properly, make sure you understand the following:
-
--   The `seconds_to_destroy` parameter does not represent the number of _seconds_ it takes to destroy the block.
-
-    This parameter actually defines the block's _hardness_ value, which is used as the base value to determine a block's mining duration.
-
--   The `destroy_speed` parameter of `item_specific_speeds` does not represent the speed of the block's destruction.
-
-    If it were the measure of speed that its name implies, higher values (indicating a faster speed) would result in shorter mining durations, however higher values instead increase mining duration.
-
-    This parameter actually defines the block's _hardness_ value (the same as `seconds_to_destroy`) when it is being mined by the specified `item`.
-
-On this page, we will be referring to the value that `seconds_to_destroy` and `destroy_speed` represent using the word _hardness_ (which is the correct terminology).
-
 ## Block Hardness
+
+A block's _hardness_ is the base value used to determine the amount of time it takes to break a block.
+It is used in combination with other factors including the destroy speed of the held tool to determine a time duration.
+By default, for a player with an empty hand, the duration in seconds that it takes to mine a custom block is 1.5× its hardness.
 
 ### Defining Block Hardness
 
-A block's _hardness_ value is set using the [destructible by mining](/blocks/block-components#destructible-by-mining) component.
+This base time can be set using the [destructible by mining](/blocks/block-components#destructible-by-mining) component.
 By default a block's hardness is `0`{lang=json}, meaning it can be mined instantly.
 
 <CodeHeader breadcrumbs="minecraft:block/components" />
 
 ```json
 "minecraft:destructible_by_mining": {
-    "seconds_to_destroy": 2 // Sets the block's hardness to 2
+    "base_time_to_destroy": 2 // Sets the block's hardness to 2
 }
 ```
 
@@ -64,7 +50,7 @@ There are currently 6 item destructible [vanilla block tags](/blocks/vanilla-blo
 -   Axes: `minecraft:is_axe_item_destructible`
 -   Hoes: `minecraft:is_hoe_item_destructible`
 -   Pickaxes: `minecraft:is_pickaxe_item_destructible`
--   Shears: ~~`minecraft:is_shears_item_destructible`~~ (not functional, see [MCPE-189586](https://bugs.mojang.com/browse/MCPE-189586))
+-   Shears: `minecraft:is_shears_item_destructible`
 -   Shovels: `minecraft:is_shovel_item_destructible`
 -   Swords: ~~`minecraft:is_sword_item_destructible`~~ (not functional, see [MCPE-189586](https://bugs.mojang.com/browse/MCPE-189586))
 
@@ -93,7 +79,7 @@ These tags can be applied to your block in its `minecraft:tags` component:
         },
         "components": {
             "minecraft:destructible_by_mining": {
-                "seconds_to_destroy": 1.5
+                "base_time_to_destroy": 1.5
             },
             "minecraft:tags": [
                 "minecraft:is_pickaxe_item_destructible" // Allows pickaxes to mine this block faster
@@ -127,12 +113,11 @@ In order to prevent your block from dropping when destroyed without the required
 ### Loot Table
 
 You can then use the `match_tool` condition to test for certain tool items, such as a pickaxe that is iron tier or higher.
+Here's a description of what each `match_tool` filter parameter does:
 
-Similarly to the destructible by mining component, the `match_tool` parameters are poorly named as they do not indicate the aspect of the tool that their filtering is based on. Here's a better description of what each filter parameter does:
-
--   `minecraft:match_tool_filter_all` checks that the item has all of the listed [tags](/items/item-tags).
--   `minecraft:match_tool_filter_any` checks that the item has at least one of the listed [tags](/items/item-tags).
--   `minecraft:match_tool_filter_none` checks that the item has none of the listed [tags](/items/item-tags).
+-   `minecraft:match_tool_filter_all` checks that the held item has all of the listed [item tags](/items/item-tags).
+-   `minecraft:match_tool_filter_any` checks that the held item has at least one of the listed [item tags](/items/item-tags).
+-   `minecraft:match_tool_filter_none` checks that the held item has none of the listed [item tags](/items/item-tags).
 
 <CodeHeader path="BP/loot_tables/wiki/blocks/limestone.json" />
 
@@ -176,11 +161,13 @@ However, given that custom blocks have no way to properly define the tool they r
 We can replicate this penalty by making the hardness of the block **3.33×** higher than it should be when the correct tool is not being used.
 This can be achieved by using the `item_specific_speeds` parameter of the destructible by mining component.
 
+Note that `destroy_speed` isn't a measure of speed but actually represents the same quantity as `base_time_to_destroy`, don't let its inaccurate name confuse you!
+
 <CodeHeader breadcrumbs="minecraft:block/components" />
 
 ```json
 "minecraft:destructible_by_mining": {
-    "seconds_to_destroy": 6.66, // Hardness when not using tool (2 × 3.33 = 6.66)
+    "base_time_to_destroy": 6.66, // Hardness when not using tool (2 × 3.33 = 6.66)
     "item_specific_speeds": [
         {
             "destroy_speed": 2, // Hardness when using tool

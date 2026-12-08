@@ -92,7 +92,7 @@ Let's configure our own functionality!
         },
         "components": {
             "minecraft:destructible_by_mining": {
-                "seconds_to_destroy": 3
+                "base_time_to_destroy": 3
             },
             "minecraft:destructible_by_explosion": {
                 "explosion_resistance": 3

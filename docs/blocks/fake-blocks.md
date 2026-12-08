@@ -128,7 +128,7 @@ Block used to summon the dummy entity right on the block, and as the block is ce
                 }
             },
             "minecraft:destructible_by_mining": {
-                "seconds_to_destroy": 2
+                "base_time_to_destroy": 2
             },
             "wiki:align_entity": {}
         }

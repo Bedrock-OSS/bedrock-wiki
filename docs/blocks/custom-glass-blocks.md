@@ -64,7 +64,7 @@ Therefore, we need to create our own full block model in order for our glass to 
                 }
             },
             "minecraft:destructible_by_mining": {
-                "seconds_to_destroy": 0.3
+                "base_time_to_destroy": 0.3
             },
             "minecraft:destructible_by_explosion": {
                 "explosion_resistance": 1.5

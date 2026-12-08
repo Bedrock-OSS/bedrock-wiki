@@ -297,22 +297,17 @@ _Requires format version [1.19.20](/blocks/block-format-history#_1-19-20) or lat
 
 #### Object Format {#destructible-by-mining-object}
 
--   `seconds_to_destroy` — Float
-    -   Determines the "hardness" value of the block.
+-   `base_time_to_destroy` — Float
+    -   Determines the base destroy time (also known as hardness) of the block.
+    -   This is **not** the number of seconds it takes to destroy the block with an empty hand.
     -   Greater numbers result in greater mining times.
-
-:::danger SECONDS TO DESTROY
-The name of the `seconds_to_destroy` parameter is misleading.
-While the name suggests that this parameter determines how many seconds it takes to destroy the block, in reality the parameter sets the "hardness" value of the block.
-
-By default, the number of seconds it actually takes to destroy a custom block is 1.5× the value set here.
-:::
+    -   If you'd like your block to be mined using a specific type of tool, check out [this](/blocks/tool-based-destruction) page!
 
 <CodeHeader breadcrumbs="minecraft:block/components" />
 
 ```json
 "minecraft:destructible_by_mining": {
-    "seconds_to_destroy": 20
+    "base_time_to_destroy": 2
 }
 ```
 
