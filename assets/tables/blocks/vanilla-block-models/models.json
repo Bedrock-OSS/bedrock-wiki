@@ -16,7 +16,7 @@
       "preview": "![](cross.png)",
       "identifier": "`minecraft:geometry.cross`",
       "notes": [
-        "When used on a block, `ambient_occlusion` and `face_dimming` should be set to `false`{lang=json} in any [material instances](/blocks/block-components#material-instances).",
+        "When used on a block, `ambient_occlusion` and `face_dimming` should be disabled in any [material instances](/blocks/block-components#material-instances).",
         "This model should only be used in combination with render methods that apply backface culling (`\"alpha_test_single_sided\"`{lang=json}, `\"blend\"`{lang=json} and `\"opaque\"`{lang=json}) to avoid texture flickering.",
         "**Hardcoded** — this model is not data-driven meaning it cannot be found as a JSON file in the vanilla resource pack."
       ]
@@ -38,6 +38,14 @@
         "When used by a block with the `\"opaque\"`{lang=json} render method, a shadow is cast onto surrounding blocks and adjacent block faces are culled.",
 
         "**Hardcoded** — this model is not data-driven meaning it cannot be found as a JSON file in the vanilla resource pack."
+      ]
+    },
+    {
+      "preview": "![](icicle_base.png)",
+      "identifier": "`minecraft:geometry.icicle_base`",
+      "notes": [
+        "When used on a block, `ambient_occlusion` and `face_dimming` should be disabled in the `cross` [material instance](/blocks/block-components#material-instances).",
+        "This model should only be used in combination with render methods that apply backface culling (`\"alpha_test_single_sided\"`{lang=json}, `\"blend\"`{lang=json} and `\"opaque\"`{lang=json}) to avoid texture flickering."
       ]
     },
     {
