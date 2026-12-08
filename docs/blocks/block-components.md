@@ -21,9 +21,9 @@ mentions:
     - QuazChick
 ---
 
-:::tip FORMAT VERSION 1.26.60
+:::tip FORMAT VERSION 1.26.70
 Using the latest format version when creating custom blocks provides access to fresh features and improvements.
-The wiki aims to share up-to-date information about custom blocks, and currently targets format version 1.26.60.
+The wiki aims to share up-to-date information about custom blocks, and currently targets format version 1.26.70.
 :::
 :::danger OVERRIDING COMPONENTS
 Only **one** instance of each component can be active at once.
@@ -40,7 +40,7 @@ Block components can be directly applied in the `components` child of `minecraft
 
 ```json
 {
-    "format_version": "1.26.60",
+    "format_version": "1.26.70",
     "minecraft:block": {
         "description": {
             "identifier": "wiki:lamp",
@@ -115,7 +115,7 @@ _Requires format version [1.26.20](/blocks/block-format-history#_1-26-20) or lat
 
 Defines the area of the block that entities and particles collide with.
 
-_Requires format version [1.26.60](/blocks/block-format-history#_1-26-60) or later._
+_Requires format version [1.26.70](/blocks/block-format-history#_1-26-70) or later._
 
 #### Boolean Format {#collision-box-boolean}
 
@@ -130,49 +130,25 @@ _Requires format version [1.26.60](/blocks/block-format-history#_1-26-60) or lat
 
 #### Array Format {#collision-box-array}
 
-An array of up to 16 object collision box definitions (either a [min/max object](#min-max-collision-box) or [origin/size object](#origin-size-collision-box)).
-Setting this to an empty array results in a full block collision.
+An array of up to 32 object [collision box](#collision-box-object) definitions.
+May not be an empty array.
 
 <CodeHeader breadcrumbs="minecraft:block/components" />
 
 ```json
 "minecraft:collision_box": [
     {
-        "origin": [-4, 8, -4],
-        "size": [8, 8, 8]
+        "min": [4, 8, 4],
+        "max": [12, 16, 12]
     },
     {
-        "origin": [-8, 0, -8],
-        "size": [16, 8, 16]
+        "min": [0, 0, 0],
+        "max": [16, 8, 16]
     }
 ]
 ```
 
-#### Origin/Size Collision Box
-
--   `origin` — Vector `[X, Y, Z]`{lang=js}
-    -   Bottom north-western corner of the collision box.
-    -   Measured in pixels from the bottom center of the block unit.
-    -   Must be in the range `[-8, 0, -8]`{lang=json} to `[8, 16, 8]`{lang=json}.
--   `size` — Vector `[X, Y, Z]`{lang=js}
-    -   Size of each side of the collision box.
-    -   Measured in pixels from the `origin` of the collision box.
-    -   The sum of `origin` and `size` must be in the range `[-8, 0, -8]`{lang=json} to `[8, 24, 8]`{lang=json}.
-
-<CodeHeader breadcrumbs="minecraft:block/components" />
-
-```json
-{
-    "origin": [-8, 0, -8],
-    "size": [16, 16, 16]
-}
-```
-
-#### Min/Max Collision Box
-
-:::warning EXPERIMENTAL
-Defining boxes as `min`/`max` objects requires the "Upcoming Creator Features" toggle to be enabled.
-:::
+#### Collision Box Object
 
 -   `min` — Vector `[X, Y, Z]`{lang=js}
     -   Minimum corner position of the collision box.
@@ -387,6 +363,20 @@ For a block to be able to be placed in a Flower Pot, it must also have the [flow
         }
     }
 }
+```
+
+### Enchantment Power Transmitter
+
+Allows Enchanting Tables separated from a Bookshelf by this block to receive enchantment power.
+
+_Requires format version [1.26.60](/blocks/block-format-history#_1-26-60) or later._
+
+#### Object Format {#enchantment-power-transmitter-object}
+
+<CodeHeader breadcrumbs="minecraft:block/components" />
+
+```json
+"minecraft:enchantment_power_transmitter": {}
 ```
 
 ### Entity Fall On
@@ -887,6 +877,27 @@ _Requires format version [1.21.100](/blocks/block-format-history#_1-21-100) or l
 }
 ```
 
+### Neighbor Change
+
+Triggers the [`onNeighborChanged()`{lang=js}](/blocks/block-events#neighbor-changed) custom component event hook after adjacent blocks change permutation.
+
+_Requires format version [1.26.60](/blocks/block-format-history#_1-26-60) or later._
+
+#### Object Format {#neighbor-change-object}
+
+-   `neighbor_directions` — Array
+    -   Determines the directions in which changes are observed.
+    -   May include `"all"`{lang=json}, `"down"`{lang=json}, `"up"`{lang=json}, `"north"`{lang=json}, `"south"`{lang=json}, `"west"`{lang=json} and `"east"`{lang=json}.
+    -   By default, changes in all directions are observed.
+
+<CodeHeader breadcrumbs="minecraft:block/components" />
+
+```json
+"minecraft:neighbor_change": {
+    "neighbor_directions": ["north"]
+}
+```
+
 ### Placement Filter
 
 Determines the placement conditions that a block must be in to be able to survive.
@@ -1248,5 +1259,29 @@ Lean about [block orientation](/blocks/block-orientation) to apply rotation base
     "rotation_pivot": [0, 0, 0],
     "scale": [0.5, 1, 0.5],
     "scale_pivot": [0, 0, 0]
+}
+```
+
+### Vibration Properties
+
+Determines how the block affects vibration events.
+
+_Requires format version [1.26.60](/blocks/block-format-history#_1-26-60) or later._
+
+#### Object Format {#vibration-properties-object}
+
+-   `dampen_vibrations` — Boolean
+    -   Determines whether the block prevents vibrations caused by contact with the block.
+    -   By default, blocks do not dampen vibrations.
+-   `occlude_vibrations` — Boolean
+    -   Determines whether the block prevents vibrations from passing through it.
+    -   By default, blocks occlude vibrations.
+
+<CodeHeader breadcrumbs="minecraft:block/components" />
+
+```json
+"minecraft:vibration_properties": {
+    "dampen_vibrations": false,
+    "occlude_vibrations": true
 }
 ```

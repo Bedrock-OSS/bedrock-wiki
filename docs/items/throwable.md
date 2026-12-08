@@ -30,7 +30,7 @@ First, you'll want to make the actual item:
 
 ```json
 {
-    "format_version": "1.26.60",
+    "format_version": "1.26.70",
     "minecraft:item": {
         "description": {
             "identifier": "wiki:throwable_item"

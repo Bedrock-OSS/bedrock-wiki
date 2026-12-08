@@ -641,7 +641,7 @@ If the structure selected to generate rolls a `minecraft:empty_pool_element` for
 
 ```json
 {
-    "format_version": "1.26.60",
+    "format_version": "1.26.70",
     "minecraft:jigsaw": {
         "description": {
             "identifier": "wiki:fortress"
@@ -696,7 +696,7 @@ If the structure selected to generate rolls a `minecraft:empty_pool_element` for
 
 ```json
 {
-    "format_version": "1.26.60",
+    "format_version": "1.26.70",
     "minecraft:template_pool": {
         "description": {
             "identifier": "wiki:lone_fortress_courtyard"
@@ -722,7 +722,7 @@ If the structure selected to generate rolls a `minecraft:empty_pool_element` for
 
 ```json
 {
-    "format_version": "1.26.60",
+    "format_version": "1.26.70",
     "minecraft:processor_list": {
         "description": {
             "identifier": "wiki:fortress_decay"
@@ -777,7 +777,7 @@ If the structure selected to generate rolls a `minecraft:empty_pool_element` for
 
 ```json
 {
-    "format_version": "1.26.60",
+    "format_version": "1.26.70",
     "minecraft:structure_set": {
         "description": {
             "identifier": "wiki:fortress"

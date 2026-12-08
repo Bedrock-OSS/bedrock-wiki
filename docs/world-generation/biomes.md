@@ -43,7 +43,7 @@ The file contains a single `minecraft:biome` object with a `description` and a `
 
 ```json
 {
-    "format_version": "1.26.60",
+    "format_version": "1.26.70",
     "minecraft:biome": {
         "description": {
             "identifier": "wiki:crystal_caves"
@@ -474,4 +474,3 @@ The following components still parse and appear in every vanilla biome file, but
 ## Placing Blocks and Features
 
 A biome only decides the surface blocks. Trees, ores, plants and structures come from [features and feature rules](/world-generation/feature-types), which target biomes by tag. Give your biome a unique tag such as `wiki:crystal_caves` and use it in your feature rules' `biome_filter` so vanilla decorations do not appear alongside your own.
-

@@ -10,7 +10,7 @@ mentions:
     - QuazChick
 ---
 
-:::tip FORMAT VERSION 1.26.60
+:::tip FORMAT VERSION 1.26.70
 This tutorial assumes an advanced understanding of blocks and items.
 Check out the [blocks guide](/blocks/blocks-intro), [block states](/blocks/block-states) and [block events](/blocks/block-events) before starting.
 :::
@@ -56,7 +56,7 @@ _Note that the block description does not have the `menu_category` parameter as 
 
 ```json
 {
-    "format_version": "1.26.60",
+    "format_version": "1.26.70",
     "minecraft:block": {
         "description": {
             "identifier": "wiki:custom_head"
@@ -65,8 +65,8 @@ _Note that the block description does not have the `menu_category` parameter as 
             // Collision and selection boxes
             "minecraft:collision_box": [
                 {
-                    "origin": [-4, 0, -4],
-                    "size": [8, 8, 8]
+                    "min": [4, 0, 4],
+                    "max": [12, 8, 12]
                 }
             ],
             "minecraft:selection_box": {

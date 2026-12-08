@@ -51,7 +51,7 @@ This is a basic overview of the file:
 
 ```json
 {
-    "format_version": "1.26.60",
+    "format_version": "1.26.70",
     "minecraft:entity": {
         "description": { ... },
         "components": { ... }

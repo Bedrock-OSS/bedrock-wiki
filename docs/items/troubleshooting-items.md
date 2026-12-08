@@ -59,7 +59,7 @@ Next, navigate to your items BP file. Place the `minecraft:icon` component in yo
 
 ```json
 {
-    "format_version": "1.26.60",
+    "format_version": "1.26.70",
     "minecraft:item": {
         "description": {
             "identifier": "wiki:your_item",

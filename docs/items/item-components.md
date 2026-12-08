@@ -9,9 +9,9 @@ mentions:
     - QuazChick
 ---
 
-:::tip FORMAT VERSION 1.26.60
+:::tip FORMAT VERSION 1.26.70
 Using the latest format version when creating custom items provides access to fresh features and improvements.
-The wiki aims to share up-to-date information about custom items, and currently targets format version 1.26.60.
+The wiki aims to share up-to-date information about custom items, and currently targets format version 1.26.70.
 :::
 
 ## Applying Components
@@ -22,7 +22,7 @@ Item components are used to change how your item appears and functions in the wo
 
 ```json
 {
-    "format_version": "1.26.60",
+    "format_version": "1.26.70",
     "minecraft:item": {
         "description": {
             "identifier": "wiki:custom_item",
@@ -810,12 +810,13 @@ Causes the item to damage all entities in a straight line from the player's view
 
 Associates a projectile entity with this item, allowing it to be used as [shooter](#shooter) ammunition or [thrown](#throwable).
 
-_Requires format version [1.20.10](/items/item-format-history#_1-20-10) or later._
+_Requires format version [1.26.70](/items/item-format-history#_1-26-70) or later._
 
 #### Object Format {#projectile-object}
 
 -   `minimum_critical_power` — Float (optional)
     -   Determines the time (in seconds) that a projectile needs to charge in order to deal critical damage.
+    -   By default, this is set to `-1`{lang=json} which prevents critical hits.
 -   `projectile_entity` — String
     -   The type of entity to be fired as a projectile.
     -   If no namespace is specified, it is assumed to be `minecraft`.

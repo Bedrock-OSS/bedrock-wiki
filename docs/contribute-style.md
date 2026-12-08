@@ -807,7 +807,7 @@ Example:
 
 ```json
 {
-    "format_version": "1.26.60",
+    "format_version": "1.26.70",
     "minecraft:item": {
         "description": {
             // Describing an object with components.

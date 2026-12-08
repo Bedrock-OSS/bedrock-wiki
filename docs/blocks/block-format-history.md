@@ -21,8 +21,17 @@ An experiment must be enabled in your world for experimental changes to take eff
 
 ### Components
 
+-   Released `minecraft:enchantment_power_transmitter` from experimental
+-   Released `minecraft:neighbor_change` from experimental
+-   Released `minecraft:vibration_properties` from experimental
+
 <Label color="green">Versioned</Label>
 
+-   Updated `minecraft:collision_box`
+    -   Released support from `min`/`max` box objects from experimental
+    -   Removed support for `origin`/`size` box objects
+    -   Increased the maximum number of boxes from 16 to 32
+    -   No longer accepts an empty array
 -   Updated `minecraft:destructible_by_mining`
     -   Renamed `seconds_to_destroy` parameter to `base_time_to_destroy`
 

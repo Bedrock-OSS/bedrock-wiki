@@ -30,7 +30,7 @@ The file contains a single `minecraft:dimension` object with a `description` and
 
 ```json
 {
-    "format_version": "1.26.60",
+    "format_version": "1.26.70",
     "minecraft:dimension": {
         "description": {
             "identifier": "wiki:void_arena"
@@ -157,4 +157,3 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
 :::tip
 Ticking areas created from script currently require the `beta` version of `@minecraft/server`. See the [Building with the Custom Dimension API](https://learn.microsoft.com/minecraft/creator/documents/scripting/custom-dimension-api-tutorial) tutorial on Microsoft Learn for a fuller example that also registers dimensions from script instead of JSON.
 :::
-

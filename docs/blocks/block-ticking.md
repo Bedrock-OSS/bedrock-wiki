@@ -145,7 +145,7 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
 
 ### Named Block Ticks
 
-:::warning EXPERIMENTAL 1.26.60
+:::warning EXPERIMENTAL 1.26.70
 Named scheduled ticks are experimental and require the Beta APIs experiment to be enabled.
 :::
 
