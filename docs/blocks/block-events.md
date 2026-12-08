@@ -214,6 +214,35 @@ onEntityFallOn(event) {
 }
 ```
 
+### Named Tick
+
+Called when the block receives a named [scheduled tick](/blocks/block-ticking#scheduled-ticks).
+
+<CodeHeader breadcrumbs="BlockCustomComponent" />
+
+```js
+onNamedTick(event) {
+    event.block // Block impacted by this event.
+    event.dimension // Dimension that contains the block.
+    event.name // Name of the scheduled tick.
+    event.isMine() // Returns whether this pack scheduled the tick.
+}
+```
+
+### Neighbor Changed
+
+Called when the permutation of an adjacent block changes.
+
+<CodeHeader breadcrumbs="BlockCustomComponent" />
+
+```js
+onNeighborChanged(event) {
+    event.block // Block impacted by this event.
+    event.dimension // Dimension that contains the block.
+    event.getChanges() // Returns an array of changes.
+}
+```
+
 ### Place
 
 Called when the block is placed or [snowlogged](/blocks/block-colocation#snowlogging).
