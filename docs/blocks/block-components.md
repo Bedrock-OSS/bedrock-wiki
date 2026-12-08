@@ -157,7 +157,7 @@ May not be an empty array.
 -   `max` — Vector `[X, Y, Z]`{lang=js}
     -   Maximum corner position of the collision box.
     -   Measured in pixels from the bottom northwest corner of the block unit.
-    -   Must be in the range `[0, 0, 0]`{lang=json} to `[16, 16, 16]`{lang=json} and be more than `min`.
+    -   Must be in the range `[0, 0, 0]`{lang=json} to `[16, 24, 16]`{lang=json} and be more than `min`.
 
 <CodeHeader breadcrumbs="minecraft:block/components" />
 
