@@ -42,15 +42,17 @@ An experiment must be enabled in your world for experimental changes to take eff
     -   Updated `container` parameter
         -   Added `show_ui_on_interaction` parameter which determines whether interacting with the block opens the container UI.
         -   By default, this is set to `true`{lang=json}.
-
-<Tag name="experimental" />
-<Label color="yellow">Voxel Shapes</Label>
-<Label color="green">Versioned</Label>
-
 -   Added `minecraft:climbable`
     -   Allows entities to climb the block like a Ladder or Vines.
     -   Contains `can_climb` which determines whether the block can be climbed.
     -   Contains `can_hold_position_while_sneaking` which determines whether sneaking prevents falling when on the block.
+
+<Tag name="experimental" />
+<Label color="yellow">Voxel Shape Features</Label>
+<Label color="green">Versioned</Label>
+
+-   Updated `minecraft:collision_box`
+    -   Can now be defined as a voxel shape identifier string rather than an array of box objects.
 
 ## 1.26.60
 
