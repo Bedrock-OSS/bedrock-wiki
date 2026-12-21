@@ -19,6 +19,7 @@ mentions:
     - ThomasOrs
     - Kaioga5
     - QuazChick
+    - Robotics-Modified
 ---
 
 :::tip FORMAT VERSION 1.26.70
@@ -73,20 +74,39 @@ Block components can be directly applied in the `components` child of `minecraft
 
 ### Block Entity
 
+:::tip ROOT ONLY
+This component may only be defined in the root `components` object of your block, so cannot be specified per permutation.
+:::
+
 Associates a block entity with the block which is used to store additional data beyond the block's [permutation](/blocks/block-permutations) and [queued ticks](#tick).
 
-_Requires format version [1.26.20](/blocks/block-format-history#_1-26-20) or later._
+_Requires format version [1.26.20](/blocks/block-format-history#_1-26-70) or later._
 
 #### Object Format {#block-entity-object}
 
 -   `dynamic_properties` — Boolean (optional)
     -   Whether dynamic properties may be added to the block using scripts.
+-   `container` — Object (optional)
+    -   Adds a container to the block.
+    -   This parameter cannot be defined at the same time as the `minecraft:crafting_table` component.
+    -   `show_ui_on_interaction` — Boolean (optional)
+        - Determines whether interacting with this block opens its container UI.
+        - Defaults to `true`{lang=json}. When `false`{lang=json}, normal block interaction events can run instead.
+    -   `slot_count` — Integer
+        - Sets the number of slots in the container. Value must be between `1` and `54` (inclusive).
+    -   `title` — String (optional)
+        - Container title specified as a language file key or raw text. Must be nonempty and contain no more than 256 characters.
+        - This does not default to the block's identifier or display name. If omitted, no title will be displayed.   
 
 <CodeHeader breadcrumbs="minecraft:block/components" />
 
 ```json
 "minecraft:block_entity": {
-    "dynamic_properties": true
+    "dynamic_properties": true,
+    "container": {
+        "slot_count": 54,
+        "title": "Chest"
+    }
 }
 ```
 
