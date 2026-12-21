@@ -80,7 +80,7 @@ This component may only be defined in the root `components` object of your block
 
 Associates a block entity with the block which is used to store additional data beyond the block's [permutation](/blocks/block-permutations) and [queued ticks](#tick).
 
-_Requires format version [1.26.20](/blocks/block-format-history#_1-26-70) or later._
+_Requires format version [1.26.70](/blocks/block-format-history#_1-26-70) or later._
 
 #### Object Format {#block-entity-object}
 
