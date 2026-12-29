@@ -125,8 +125,8 @@ Crafting:
 -   `stonecutter`
 -   `smithing_table`
 
-::: warning
-Note that if you want to make a smithing recipe, you will need to use `<namespace>:netherite_ingot` for the second slot, though using a different identifier will not work. **This no longer works after 1.18.30**.
+::: tip
+Smithing recipes use the `minecraft:recipe_smithing_transform` type rather than a crafting recipe type. As of Minecraft 26.40, custom items can be used in the `"addition"` slot. See [Smithing](#smithing) for details.
 :::
 
 Cooking and Smelting:
@@ -618,6 +618,50 @@ Crafting recipes support an additional property for handling input collisions, `
 ```
 
 Crafting recipes with lower priority values take precedence. So, if all else is equal, a recipe with a priority of `0` would be used over a recipe with priority `1`. Priorities may be negative if necessary. If `"priority"` is not provided, a priority of `0` is implied.
+
+## Smithing
+
+Smithing transform recipes turn one item into another at a smithing table while retaining the properties of the base item.
+
+<CodeHeader path="BP/recipes/smithing/cold_steel_sword.json" />
+
+```json
+{
+    "format_version": "1.26.40",
+    "minecraft:recipe_smithing_transform": {
+        "description": {
+            "identifier": "wiki:smithing_cold_steel_sword"
+        },
+        "tags": ["smithing_table"],
+        "template": "minecraft:netherite_upgrade_smithing_template",
+        "base": "minecraft:diamond_sword",
+        "addition": "wiki:cold_steel",
+        "result": "wiki:cold_steel_sword"
+    }
+}
+```
+
+The item used in each input slot must have the corresponding [item tag](/items/item-tags):
+
+| Property     | Required Item Tag               |
+| ------------ | ------------------------------- |
+| `"template"` | `minecraft:transform_templates` |
+| `"base"`     | `minecraft:transformable_items` |
+| `"addition"` | `minecraft:transform_materials` |
+
+In the example above, `wiki:cold_steel` needs the `minecraft:transform_materials` tag in its item definition:
+
+<CodeHeader path="minecraft:item > components" />
+
+```json
+"minecraft:tags": {
+    "tags": ["minecraft:transform_materials"]
+}
+```
+
+::: warning
+Prior to Minecraft 26.40, `minecraft:netherite_ingot` was the only item accepted by `"addition"`.
+:::
 
 ## Heating
 
