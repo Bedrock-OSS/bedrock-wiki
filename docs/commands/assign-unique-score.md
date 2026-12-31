@@ -7,6 +7,7 @@ license: true
 mentions:
     - katsutosakae
     - akiponggg0119
+nav_order: 3
 description: Learn how to give every entity its own unique ID score so that commands can tell identical targets apart
 ---
 

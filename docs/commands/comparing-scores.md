@@ -4,6 +4,7 @@ category: Scoreboard Systems
 mentions:
     - BedrockCommands
     - zheaEvyline
+nav_order: 4
 description: Learn to test for targets of matching scores / targets with the highest or lowest score.
 ---
 
