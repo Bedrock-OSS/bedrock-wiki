@@ -122,7 +122,7 @@ The Bedrock Protocol's login sequence is made up of multiple stages, these being
 
 (Client -> Server)
 
-[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/html/RequestNetworkSettingsPacket.html)
+[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/latest/packets/request-network-settings-packet/)
 
 Since v554 (v1.19.20), this is the first packet sent by the client.
 The NetworkSettingsRequestPacket has one single field that being the current protocol version of the client.
@@ -133,7 +133,7 @@ This is the first PreLoin packet.
 
 (Server -> Client)
 
-[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/html/NetworkSettingsPacket.html)
+[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/latest/packets/network-settings-packet/)
 
 Used to set up information for the connection, this is where the compression is set and initialized.
 Refer to [Compression](#compression) to find out more about compression here.
@@ -144,7 +144,7 @@ This is the last PreLoin packet.
 
 (Client -> Server)
 
-[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/html/LoginPacket.html)
+[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/latest/packets/login-packet/)
 
 The LoginPacket contains a lot of information on the client, such as the client protocol version (again).
 This should not be used since it is deprecated in newer versions.
@@ -222,7 +222,7 @@ This is the first packet for the Login stage.
 
 (Server -> Client)
 
-[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/html/ServerToClientHandshakePacket.html)
+[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/latest/packets/server-to-client-handshake-packet/)
 
 Optionally, if it is sent it initializes encryption. Read more about it in the [Encryption Section](#encryption).
 
@@ -232,7 +232,7 @@ To be documented...
 
 (Client -> Server)
 
-[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/html/ClientToServerHandshakePacket.html)
+[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/latest/packets/client-to-server-handshake-packet/)
 
 If the client has initialized Encryption correctly, it responds with this packet to signal that the Handshake was successful.
 This packet is completely empty
@@ -241,7 +241,7 @@ This packet is completely empty
 
 (Server -> Client)
 
-[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/html/ResourcePacksInfoPacket.html)
+[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/latest/packets/resource-packs-info-packet/)
 
 Sends metadata about available resource packs and addons. If you want to send any kind of packs, look into the [Sending Resource Packs Section](#sending-resource-packs).
 If both the ResourcePacksInfo and ResourcePacksStack are empty, these packets can be batched.
@@ -251,7 +251,7 @@ Then there is only one ClientCacheStatus (Optionally) and ResourcePackClientResp
 
 (Client -> Server)
 
-[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/html/ClientCacheStatusPacket.html)
+[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/latest/packets/client-cache-status-packet/)
 
 If the client supports Caching then it sends this packet, containing one bool indicating caching support.
 Caching support enables certain possibilities in the protocol, read more about them in the [Caching Section](#caching).
@@ -260,7 +260,7 @@ Caching support enables certain possibilities in the protocol, read more about t
 
 (Client -> Server)
 
-[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/html/ResourcePackClientResponsePacket.html)
+[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/latest/packets/resource-pack-client-response-packet/)
 
 A Reply to the previous ResourcePacksInfoPacket, describing the current status of the Resource Pack downloading.
 If you want to send any kind of packs, look into the [Sending Resource Packs Section](#sending-resource-packs).
@@ -269,7 +269,7 @@ If you want to send any kind of packs, look into the [Sending Resource Packs Sec
 
 (Server -> Client)
 
-[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/html/ResourcePackStackPacket.html)
+[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/latest/packets/resource-pack-stack-packet/)
 
 Always replied to a ResourcePackClientResponse, until the client has downloaded all packs.
 
@@ -277,7 +277,7 @@ Always replied to a ResourcePackClientResponse, until the client has downloaded 
 
 (Client -> Server)
 
-[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/html/ResourcePackClientResponsePacket.html)
+[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/latest/packets/resource-pack-client-response-packet/)
 
 A Reply to the previous ResourcePacksInfoPacket, describing the current status of the Resource Pack downloading.
 If you want to send any kind of packs, look into the [Sending Resource Packs Section](#sending-resource-packs).
@@ -287,7 +287,7 @@ If this packet indicates that the client has downloaded all required packs, the 
 
 (Server -> Client)
 
-[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/html/ClientToServerHandshakePacket.html)
+[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/latest/packets/play-status-packet/)
 
 It contains a single enum indicating the play status (Status of the Login Process/Stage).
 If the Login stage was successful, the enum should be set to `LoginSuccess`.
@@ -298,7 +298,7 @@ This is the last packet for the Login stage.
 
 (Server -> Client)
 
-[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/html/ClientToServerHandshakePacket.html)
+[Reference in the Official Docs](https://mojang.github.io/bedrock-protocol-docs/latest/packets/start-game-packet/)
 
 This is the first packet in the Spawn stage.
 
