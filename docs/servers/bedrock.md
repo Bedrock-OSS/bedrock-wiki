@@ -79,7 +79,8 @@ Each connection can negotiate which algorithm to use, and different compression 
     A compression algorithm designed for high-speed compression and decompression, focusing more on performance than achieving the highest compression ratios.
     This algorithm is typically used when speed is critical, especially for smaller data packets.
 -   Zstd:
-    TODO
+    A modern compression algorithm with Zlib level compression ratios while achieving close to the speed of Snappy. This algorithm is the modern standard
+    of compression as it balances the tradeoffs of Snappy and Zlib.
 -   No Compression:
     In some cases, compression may not be necessary, especially for small data packets/debugging purposes.
     If the size of a packet is below a certain threshold, compression may be skipped entirely to avoid unnecessary overhead.
@@ -96,7 +97,7 @@ The following identifiers are used for the available compression methods:
 
 -   Zlib: 0x00
 -   Snappy: 0x01
--   Zstd: 0x02
+-   Zstd: 0x02 (27.0 or later)
 -   No Compression: 0xFF or 0xFFFF (in [NetworkSettings](#network-settings))
 
 This compression ID is stored before every gamepacket as am u8 and in the [NetworkSettings](#network-settings), where it is an u16 and defines the default compression method to use.
